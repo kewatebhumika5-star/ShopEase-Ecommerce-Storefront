@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ShopEase - a simple, responsive online storefront demo.">
+  <title>ShopEase | Everyday finds, made easy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="announcement">Free delivery on orders over ₹1,499 · Easy 7-day returns</div>
+
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="ShopEase home"><span class="brand-mark">S</span> ShopEase<span class="brand-dot">.</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#shop">Shop</a><a href="#about">Our story</a><a href="#footer">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <label class="search-box" aria-label="Search products">
+        <span aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="Search products..." autocomplete="off">
+      </label>
+      <button class="cart-button" id="openCartBtn" aria-label="Open shopping cart">
+        <span>Bag</span><span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">THE EVERYDAY EDIT</p>
+        <h1>Good things.<br><em>Better living.</em></h1>
+        <p class="hero-description">Thoughtful essentials for your space, your style and everything in between.</p>
+        <a class="primary-button" href="#shop">Explore the collection <span>→</span></a>
+        <div class="hero-note"><span class="note-star">✳</span> Curated picks · Simple prices · Made for you</div>
+      </div>
+      <div class="hero-art" aria-label="Decorative shopping collection">
+        <div class="hero-shape shape-one"></div><div class="hero-shape shape-two"></div>
+        <div class="hero-product hero-product-main"><span>✦</span><small>THE DAILY<br>ESSENTIALS</small></div>
+        <div class="hero-product hero-product-side"><span>◒</span></div>
+        <div class="floating-tag">A little joy<br>in every order</div>
+      </div>
+    </section>
+
+    <section class="benefits" aria-label="Store benefits">
+      <div><span>↗</span><p><strong>Easy shopping</strong><small>Simple, smooth checkout demo</small></p></div>
+      <div><span>♡</span><p><strong>Curated quality</strong><small>Everyday favourites</small></p></div>
+      <div><span>♧</span><p><strong>Thoughtful choices</strong><small>Useful things, less fuss</small></p></div>
+    </section>
+
+    <section class="shop-section" id="shop">
+      <div class="section-heading">
+        <div><p class="eyebrow">FIND YOUR FAVOURITE</p><h2>Shop the collection</h2></div>
+        <p class="section-subtitle">A few good things to make every day feel better.</p>
+      </div>
+      <div class="shop-controls">
+        <div class="category-filters" id="categoryFilters" aria-label="Filter by category">
+          <button class="filter-chip active" data-category="All">All</button>
+          <button class="filter-chip" data-category="Home">Home</button>
+          <button class="filter-chip" data-category="Accessories">Accessories</button>
+          <button class="filter-chip" data-category="Lifestyle">Lifestyle</button>
+        </div>
+        <label class="sort-control">Sort by
+          <select id="sortSelect" aria-label="Sort products">
+            <option value="featured">Featured</option>
+            <option value="low-high">Price: low to high</option>
+            <option value="high-low">Price: high to low</option>
+            <option value="name">Name: A to Z</option>
+          </select>
+        </label>
+      </div>
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+      <p class="empty-state" id="emptyState" hidden>No products found. Try another search or category.</p>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="about-mark">S.</div>
+      <div><p class="eyebrow">A LITTLE ABOUT US</p><h2>Less scrolling.<br><em>More loving what you find.</em></h2>
+        <p>ShopEase is a front-end demo storefront built to make everyday shopping feel clear and simple. Browse the collection, add your favourites to the bag and try the demo checkout.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer">
+    <a class="brand footer-brand" href="#"><span class="brand-mark">S</span> ShopEase<span class="brand-dot">.</span></a>
+    <p>Thoughtful finds for everyday life.</p>
+    <small>© <span id="year"></span> ShopEase. Demo project for learning purposes.</small>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="drawer-header"><div><p class="eyebrow">YOUR SELECTION</p><h2>Your bag <span id="drawerItemCount">(0)</span></h2></div>
+      <button class="icon-button" id="closeCartBtn" aria-label="Close cart">×</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-empty" id="cartEmpty"><span>♡</span><h3>Your bag is waiting</h3><p>Add something lovely from the collection.</p><button class="text-button" id="continueShoppingBtn">Continue shopping →</button></div>
+    <div class="cart-summary" id="cartSummary">
+      <div><span>Subtotal</span><strong id="cartSubtotal">₹0</strong></div>
+      <div><span>Delivery</span><strong id="deliveryCost">Free</strong></div>
+      <div class="summary-total"><span>Total</span><strong id="cartTotal">₹0</strong></div>
+      <button class="checkout-button" id="checkoutBtn">Continue to checkout <span>→</span></button>
+      <small class="demo-note">Demo checkout only. No payment will be collected.</small>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="checkoutModal">
+    <section class="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <button class="icon-button modal-close" id="closeModalBtn" aria-label="Close checkout">×</button>
+      <div class="success-icon">✓</div><p class="eyebrow">DEMO CHECKOUT</p>
+      <h2 id="checkoutTitle">You're all set!</h2>
+      <p>This is a portfolio demo. Your order has not been placed and no payment has been processed.</p>
+      <button class="primary-button" id="finishCheckoutBtn">Back to shopping</button>
+    </section>
+  </div>
+</body>
+</html>
